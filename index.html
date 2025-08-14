@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>QR de Contacto WhatsApp</title>
+<style>
+    body {
+        font-family: Arial, sans-serif;
+        background: #0f172a;
+        color: white;
+        text-align: center;
+        padding: 20px;
+    }
+    h1 {
+        margin-bottom: 10px;
+    }
+    #qrcode {
+        margin: 20px auto;
+        padding: 15px;
+        background: white;
+        border-radius: 15px;
+        display: inline-block;
+        animation: pulse 2s infinite;
+    }
+    @keyframes pulse {
+        0% { transform: scale(1); }
+        50% { transform: scale(1.05); }
+        100% { transform: scale(1); }
+    }
+    a {
+        display: inline-block;
+        margin-top: 20px;
+        padding: 10px 20px;
+        background: #25D366;
+        color: white;
+        font-size: 18px;
+        text-decoration: none;
+        border-radius: 8px;
+        transition: background 0.3s;
+    }
+    a:hover {
+        background: #128C7E;
+    }
+</style>
+</head>
+<body>
+
+<h1>Escanea el código QR</h1>
+<p>Para enviarme un mensaje directo a WhatsApp</p>
+
+<div id="qrcode"></div>
+
+<a href="https://wa.me/525615864343" target="_blank">Enviar Mensaje</a>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
+<script>
+    new QRCode(document.getElementById("qrcode"), {
+        text: "https://wa.me/525615864343",
+        width: 200,
+        height: 200
+    });
+</script>
+
+</body>
+</html>
